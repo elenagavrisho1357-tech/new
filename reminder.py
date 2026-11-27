@@ -21,7 +21,7 @@ def set():
             t = dt.timestamp()
             print(t)
         except Exception as e:
-            mb.showerror('Ошибка!', f'Произошла ошибка {e}'
+            mb.showerror('Ошибка!', f'Произошла ошибка {e}')
 
 
 def check():
@@ -32,6 +32,13 @@ def check():
             play_snd()
             t = 0
     window.after(10000, check)
+
+
+def play_snd():
+    pygame.mixer.init()
+    pygame.mixer.music.load('reminder.mp3')
+    pygame.mixer.music.play()
+
 
 window = Tk()
 window.title('Напоминание')
